@@ -1,6 +1,6 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
 import ScrollFloat from "@/components/scroll-float";
+import BookingPanel from "@/components/booking-panel";
 import ThemeRail from "@/components/theme-rail";
 
 const heroCities = [
@@ -62,46 +62,7 @@ const tools = [
   },
 ];
 
-const footerServices = [
-  "Route planning",
-  "Hotel discovery",
-  "Bus comparisons",
-  "Train planning",
-];
-
-function TextField({
-  label,
-  placeholder,
-  type = "text",
-}: {
-  label: string;
-  placeholder: string;
-  type?: string;
-}) {
-  return (
-    <label className="block space-y-2">
-      <span className="block text-sm font-medium text-[var(--text)]">{label}</span>
-      <input className="travel-input" placeholder={placeholder} type={type} />
-    </label>
-  );
-}
-
-function SelectField({
-  label,
-  children,
-}: {
-  label: string;
-  children: ReactNode;
-}) {
-  return (
-    <label className="block space-y-2">
-      <span className="block text-sm font-medium text-[var(--text)]">{label}</span>
-      <div className="select-shell">
-        <select className="travel-select appearance-none pr-11">{children}</select>
-      </div>
-    </label>
-  );
-}
+const footerServices = ["Route planning", "Hotel discovery", "Bus comparisons", "Train planning"];
 
 export default function Home() {
   return (
@@ -110,7 +71,7 @@ export default function Home() {
       <div className="noise" />
 
       <header
-        className="sticky top-0 z-30 w-full border-b border-[var(--line)] backdrop-blur-xl"
+        className="theme-shell sticky top-0 z-30 w-full border-b border-[var(--line)] backdrop-blur-xl"
         style={{ background: "color-mix(in srgb, var(--bg) 88%, transparent)" }}
       >
         <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-4 py-4 sm:px-6 lg:px-8 lg:pl-20 xl:px-10 xl:pl-24">
@@ -146,7 +107,7 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="relative isolate overflow-hidden">
+      <section className="theme-section relative isolate overflow-hidden">
         <div className="absolute inset-0">
           <video
             autoPlay
@@ -194,7 +155,7 @@ export default function Home() {
             {heroCities.map((city) => (
               <article
                 key={city.city}
-                className="overflow-hidden rounded-[1.6rem] border border-white/14 bg-black/18 shadow-[0_18px_45px_rgba(0,0,0,0.18)] backdrop-blur-md"
+                className="theme-card theme-media-card overflow-hidden rounded-[1.6rem] border border-white/14 bg-black/18 shadow-[0_18px_45px_rgba(0,0,0,0.18)] backdrop-blur-md"
               >
                 <div className="relative aspect-[4/3]">
                   <Image
@@ -217,7 +178,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full px-4 py-16 sm:px-6 lg:px-8 lg:pl-20 xl:px-10 xl:pl-24" id="trips">
+      <section className="theme-section w-full px-4 py-16 sm:px-6 lg:px-8 lg:pl-20 xl:px-10 xl:pl-24" id="trips">
         <div className="mx-auto max-w-[1600px]">
           <div className="max-w-4xl">
             <div className="section-label">Popular journeys</div>
@@ -231,7 +192,7 @@ export default function Home() {
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-[1.18fr_0.82fr] lg:items-stretch">
-            <article className="group h-full overflow-hidden rounded-[2.25rem] border border-[var(--line)] bg-[var(--surface-strong)] shadow-[0_20px_70px_rgba(26,43,74,0.1)]">
+            <article className="theme-card theme-media-card group h-full overflow-hidden rounded-[2.25rem] border border-[var(--line)] bg-[var(--surface-strong)] shadow-[0_20px_70px_rgba(26,43,74,0.1)]">
               <div className="relative h-full min-h-[520px]">
                 <Image
                   alt={featuredRoutes[0].title}
@@ -263,7 +224,7 @@ export default function Home() {
               {featuredRoutes.slice(1).map((route) => (
                 <article
                   key={route.title}
-                  className="overflow-hidden rounded-[2rem] border border-[var(--line)] bg-[var(--surface-strong)] shadow-[0_18px_48px_rgba(26,43,74,0.09)]"
+                  className="theme-card theme-media-card overflow-hidden rounded-[2rem] border border-[var(--line)] bg-[var(--surface-strong)] shadow-[0_18px_48px_rgba(26,43,74,0.09)]"
                 >
                   <div className="grid gap-0 sm:grid-cols-[0.9fr_1.1fr]">
                     <div className="relative min-h-[220px]">
@@ -294,7 +255,7 @@ export default function Home() {
                 </article>
               ))}
 
-              <div className="rounded-[2rem] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-[0_18px_48px_rgba(26,43,74,0.08)]">
+              <div className="theme-card rounded-[2rem] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-[0_18px_48px_rgba(26,43,74,0.08)]">
                 <div className="section-label">Why Roadistan</div>
                 <p className="mt-3 max-w-xl text-lg leading-8 text-[var(--text)]">
                   A layout that feels premium and local at the same time, with real cities, spacing that breathes,
@@ -306,8 +267,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full px-4 py-16 sm:px-6 lg:px-8 lg:pl-20 xl:px-10 xl:pl-24" id="services">
-        <div className="mx-auto max-w-[1600px] overflow-hidden rounded-[2.5rem] bg-[var(--ink)] text-white shadow-[0_28px_90px_rgba(19,35,58,0.22)]">
+      <section className="theme-section w-full px-4 py-16 sm:px-6 lg:px-8 lg:pl-20 xl:px-10 xl:pl-24" id="services">
+        <div className="theme-shell mx-auto max-w-[1600px] overflow-hidden rounded-[2.5rem] bg-[var(--ink)] text-white shadow-[0_28px_90px_rgba(19,35,58,0.22)]">
           <div className="grid gap-0 lg:grid-cols-[0.96fr_1.04fr]">
             <div className="relative min-h-[540px]">
               <Image
@@ -320,7 +281,7 @@ export default function Home() {
               />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,18,34,0.18)_0%,rgba(11,18,34,0.72)_100%)]" />
               <div className="absolute inset-0 flex items-end p-6 sm:p-8">
-                <div className="max-w-xl rounded-[1.75rem] border border-white/12 bg-black/24 p-5 backdrop-blur-md sm:p-6">
+                <div className="theme-card theme-media-card max-w-xl rounded-[1.75rem] border border-white/12 bg-black/24 p-5 backdrop-blur-md sm:p-6">
                   <div className="text-xs uppercase tracking-[0.24em] text-white/65">Why Roadistan</div>
                   <div className="mt-2 font-display text-4xl text-white">Made to feel premium, useful, and local.</div>
                   <p className="mt-3 text-sm leading-7 text-white/82">
@@ -343,7 +304,7 @@ export default function Home() {
 
               <div className="mt-8 grid gap-4">
                 {tools.map((tool) => (
-                  <div key={tool.title} className="rounded-[1.6rem] border border-white/12 bg-white/8 p-5 backdrop-blur-sm">
+                  <div key={tool.title} className="theme-card rounded-[1.6rem] border border-white/12 bg-white/8 p-5 backdrop-blur-sm">
                     <h3 className="font-display text-2xl text-white">{tool.title}</h3>
                     <p className="mt-2 leading-7 text-white/72">{tool.text}</p>
                   </div>
@@ -354,9 +315,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full px-4 py-16 sm:px-6 lg:px-8 lg:pl-20 xl:px-10 xl:pl-24" id="about">
+      <section className="theme-section w-full px-4 py-16 sm:px-6 lg:px-8 lg:pl-20 xl:px-10 xl:pl-24" id="about">
         <div className="mx-auto grid max-w-[1600px] gap-6 lg:grid-cols-[0.94fr_1.06fr] lg:items-stretch">
-          <div className="relative h-full overflow-hidden rounded-[2.25rem] border border-[var(--line)] bg-[var(--surface-strong)] shadow-[0_18px_48px_rgba(26,43,74,0.09)]">
+          <div className="theme-card theme-media-card relative h-full overflow-hidden rounded-[2.25rem] border border-[var(--line)] bg-[var(--surface-strong)] shadow-[0_18px_48px_rgba(26,43,74,0.09)]">
             <div
               className="absolute inset-0 bg-cover bg-center"
               style={{
@@ -379,7 +340,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="rounded-[2.25rem] border border-[var(--line)] bg-[var(--surface-strong)] p-6 shadow-[0_18px_48px_rgba(26,43,74,0.09)] sm:p-8">
+          <div className="theme-card rounded-[2.25rem] border border-[var(--line)] bg-[var(--surface-strong)] p-6 shadow-[0_18px_48px_rgba(26,43,74,0.09)] sm:p-8">
             <div className="section-label">Book lower on the page</div>
             <h2 className="mt-3 font-display text-5xl leading-[0.94] text-[var(--text)] sm:text-6xl">
               Plan it when you scroll down.
@@ -389,67 +350,14 @@ export default function Home() {
               the space it deserves.
             </p>
 
-            <div className="mt-8 rounded-[1.9rem] bg-[var(--surface-soft)] p-5 sm:p-6">
-              <div className="mb-5">
-                <div className="section-label">Reservation</div>
-                <h3 className="font-display text-4xl text-[var(--text)]">Book your journey</h3>
-                <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
-                  Structured fields and dropdowns designed for mobile-first travel planning.
-                </p>
-              </div>
-
-              <form className="grid gap-4">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <TextField label="From" placeholder="Lahore, Johar Town" />
-                  <TextField label="To" placeholder="Islamabad, F-7" />
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <SelectField label="Trip type">
-                    <option>City to city</option>
-                    <option>In the city</option>
-                    <option>Hotel search</option>
-                    <option>Tour guide</option>
-                  </SelectField>
-                  <SelectField label="Travelers">
-                    <option>1 traveler</option>
-                    <option>2 travelers</option>
-                    <option>3 travelers</option>
-                    <option>4+ travelers</option>
-                  </SelectField>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <TextField label="Travel date" type="date" placeholder="" />
-                  <SelectField label="Travel style">
-                    <option>Fastest route</option>
-                    <option>Cheapest route</option>
-                    <option>Most scenic route</option>
-                    <option>Hotel-friendly route</option>
-                  </SelectField>
-                </div>
-
-                <div className="grid gap-3 rounded-[1.35rem] border border-[var(--line)] bg-[var(--surface)] p-4 sm:grid-cols-3">
-                  {["Roadside stops", "Weather aware", "Hotel friendly"].map((note) => (
-                    <div key={note} className="rounded-[1rem] bg-[var(--surface-strong)] px-3 py-3 text-sm text-[var(--text)]">
-                      {note}
-                    </div>
-                  ))}
-                </div>
-
-                <button
-                  className="mt-2 rounded-full bg-[var(--accent)] px-5 py-4 font-semibold text-white transition hover:brightness-105"
-                  type="button"
-                >
-                  Search journey
-                </button>
-              </form>
+            <div className="theme-booking-shell mt-8">
+              <BookingPanel />
             </div>
           </div>
         </div>
       </section>
 
-      <footer className="relative w-full overflow-hidden bg-[var(--ink)] px-4 py-16 text-white sm:px-6 lg:px-8 lg:pl-20 lg:py-20 xl:px-10 xl:pl-24">
+      <footer className="theme-shell relative w-full overflow-hidden bg-[var(--ink)] px-4 py-16 text-white sm:px-6 lg:px-8 lg:pl-20 lg:py-20 xl:px-10 xl:pl-24">
         <div className="absolute inset-0 opacity-[0.18]">
           <div className="absolute left-1/2 top-1/2 w-[180vw] -translate-x-1/2 -translate-y-1/2 text-center font-display text-[16vw] leading-none tracking-[0.08em] text-white select-none">
             ROADISTAN
@@ -487,7 +395,7 @@ export default function Home() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             {footerServices.map((service) => (
-              <div key={service} className="rounded-[1.5rem] border border-white/12 bg-white/8 p-5 backdrop-blur-sm">
+              <div key={service} className="theme-card rounded-[1.5rem] border border-white/12 bg-white/8 p-5 backdrop-blur-sm">
                 <h3 className="font-display text-2xl text-white">{service}</h3>
                 <p className="mt-2 leading-7 text-white/70">
                   Clear, city-aware travel flows that can grow into a fuller booking product.

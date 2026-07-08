@@ -126,6 +126,199 @@ a {
     transform 160ms ease;
 }
 
+.booking-input,
+.booking-select-button {
+  width: 100%;
+  min-height: 3.6rem;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: linear-gradient(180deg, var(--surface-strong) 0%, color-mix(in srgb, var(--surface-soft) 82%, var(--bg-soft) 18%) 100%);
+  color: var(--text);
+  padding: 0.95rem 1rem;
+  font: inherit;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 14px 30px rgba(26, 43, 74, 0.05);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease,
+    background 160ms ease;
+}
+
+.booking-input::placeholder {
+  color: color-mix(in srgb, var(--muted) 68%, white 32%);
+}
+
+.booking-input:hover,
+.booking-select-button:hover {
+  border-color: color-mix(in srgb, var(--accent) 18%, var(--line));
+  transform: translateY(-1px);
+}
+
+.booking-input:focus,
+.booking-select-button:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--accent) 58%, white 42%);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent),
+    0 14px 30px rgba(26, 43, 74, 0.05);
+}
+
+.booking-select-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.booking-select-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  flex: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(30, 111, 103, 0.12), rgba(196, 138, 42, 0.14));
+  color: var(--accent);
+}
+
+.booking-suggestions {
+  position: absolute;
+  z-index: 20;
+  width: 100%;
+  margin-top: 0.65rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--line) 86%, white 14%);
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, var(--surface-strong) 0%, var(--surface) 100%);
+  box-shadow:
+    0 24px 70px rgba(26, 43, 74, 0.18),
+    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  backdrop-filter: blur(20px);
+}
+
+.booking-suggestions-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid rgba(47, 59, 84, 0.08);
+  background: color-mix(in srgb, var(--surface-strong) 88%, var(--surface-soft) 12%);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.booking-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 1.15rem 1.25rem;
+  text-align: left;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.booking-option:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface-strong) 92%);
+}
+
+.booking-option-active {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 14%, var(--surface-strong) 86%), color-mix(in srgb, var(--accent-2) 12%, var(--surface-strong) 88%));
+}
+
+.booking-option + .booking-option {
+  border-top: 1px solid rgba(47, 59, 84, 0.08);
+}
+
+.booking-option-left {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1rem;
+}
+
+.booking-pin {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 999px;
+  background: rgba(30, 111, 103, 0.08);
+  color: var(--accent);
+}
+
+.booking-input {
+  padding-left: 2.9rem;
+}
+
+.booking-results-shell {
+  display: grid;
+  gap: 0.9rem;
+  border-radius: 1.35rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-strong) 80%, var(--surface-soft) 20%);
+  padding: 1rem 1.05rem;
+  box-shadow: 0 14px 30px rgba(26, 43, 74, 0.05);
+}
+
+.booking-results-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.booking-results-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.booking-results-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.booking-results-value {
+  margin-top: 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.booking-results-sub {
+  margin-top: 0.25rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.booking-results-empty {
+  border-radius: 1rem;
+  border: 1px dashed color-mix(in srgb, var(--line) 70%, transparent 30%);
+  padding: 0.9rem 1rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--surface-soft) 86%, var(--surface-strong) 14%);
+}
+
 .travel-input:focus,
 .travel-select:focus,
 .travel-textarea:focus {
@@ -175,4 +368,145 @@ a {
 
 .char {
   display: inline-block;
+}
+
+html[data-theme-mode="glass"] body {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(255, 255, 255, 0.14), transparent 22%),
+    radial-gradient(circle at 82% 10%, rgba(124, 226, 195, 0.18), transparent 20%),
+    radial-gradient(circle at 68% 78%, rgba(141, 208, 255, 0.18), transparent 18%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 94%, white 6%) 0%, var(--bg) 48%, color-mix(in srgb, var(--bg) 90%, #05070d 10%) 100%);
+}
+
+html[data-theme="mirage"] .noise {
+  opacity: 0.045;
+  mix-blend-mode: soft-light;
+}
+
+html[data-theme-mode="glass"] .theme-shell {
+  position: relative;
+  border-color: color-mix(in srgb, var(--line) 78%, white 22%);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--panel-strong) 84%, transparent) 0%, color-mix(in srgb, var(--panel) 90%, transparent) 100%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 38%, rgba(255, 255, 255, 0.08) 100%);
+  backdrop-filter: blur(26px) saturate(160%);
+  box-shadow:
+    0 24px 80px rgba(1, 8, 18, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+html[data-theme-mode="glass"] .theme-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, transparent 18%, transparent 72%, rgba(255, 255, 255, 0.16) 100%),
+    radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.12), transparent 28%);
+  opacity: 0.75;
+}
+
+html[data-theme-mode="glass"] .theme-card,
+html[data-theme-mode="glass"] .theme-booking-shell {
+  position: relative;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--line) 80%, white 20%);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-strong) 68%, transparent) 0%, color-mix(in srgb, var(--surface) 78%, transparent) 100%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0.08) 100%);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow:
+    0 18px 60px rgba(1, 8, 18, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+html[data-theme-mode="glass"] .theme-media-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 100%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 40%, rgba(255, 255, 255, 0.08) 100%);
+  color: #f7fbff;
+}
+
+html[data-theme-mode="glass"] .theme-media-card::before {
+  opacity: 0.16;
+}
+
+html[data-theme-mode="glass"] .theme-card::before,
+html[data-theme-mode="glass"] .theme-booking-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, transparent 24%, transparent 74%, rgba(255, 255, 255, 0.12) 100%);
+  opacity: 0.85;
+}
+
+html[data-theme-mode="glass"] .theme-card > *,
+html[data-theme-mode="glass"] .theme-booking-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme-mode="glass"] .theme-section {
+  position: relative;
+}
+
+html[data-theme-mode="glass"] .theme-section::after {
+  content: "";
+  position: absolute;
+  inset: 16px 18px auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+html[data-theme-mode="glass"] .booking-input,
+html[data-theme-mode="glass"] .booking-select-button,
+html[data-theme-mode="glass"] .booking-suggestions,
+html[data-theme-mode="glass"] .booking-results-shell {
+  border-color: color-mix(in srgb, var(--line) 82%, white 18%);
+  background:
+    linear-gradient(180deg, rgba(8, 13, 24, 0.68) 0%, rgba(11, 18, 34, 0.46) 100%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.08) 100%);
+  backdrop-filter: blur(22px) saturate(155%);
+  box-shadow:
+    0 16px 38px rgba(1, 8, 18, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #f7fbff;
+}
+
+html[data-theme-mode="glass"] .booking-suggestions-head,
+html[data-theme-mode="glass"] .booking-option + .booking-option {
+  border-color: color-mix(in srgb, var(--line) 74%, white 26%);
+}
+
+html[data-theme-mode="glass"] .booking-input,
+html[data-theme-mode="glass"] .booking-select-button,
+html[data-theme-mode="glass"] .booking-results-shell,
+html[data-theme-mode="glass"] .booking-suggestions,
+html[data-theme-mode="glass"] .booking-option,
+html[data-theme-mode="glass"] .booking-results-value,
+html[data-theme-mode="glass"] .booking-results-sub,
+html[data-theme-mode="glass"] .booking-results-empty {
+  color: #f7fbff;
+}
+
+html[data-theme-mode="glass"] .booking-input::placeholder {
+  color: rgba(247, 251, 255, 0.72);
+}
+
+html[data-theme-mode="glass"] .booking-option:hover {
+  background: color-mix(in srgb, var(--accent) 18%, rgba(12, 18, 32, 0.82) 82%);
+}
+
+html[data-theme-mode="glass"] .booking-option-active {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 26%, rgba(12, 18, 32, 0.74) 74%), color-mix(in srgb, var(--accent-2) 20%, rgba(12, 18, 32, 0.7) 80%));
+}
+
+html[data-theme-mode="glass"] .booking-select-icon,
+html[data-theme-mode="glass"] .booking-pin {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 28%, rgba(12, 18, 32, 0.72) 72%), color-mix(in srgb, var(--accent-2) 28%, rgba(12, 18, 32, 0.72) 72%));
 }

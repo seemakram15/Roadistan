@@ -6,6 +6,7 @@ type ThemeToken = {
   name: string;
   label: string;
   description: string;
+  mode: "standard" | "glass";
   bg: string;
   bgSoft: string;
   panel: string;
@@ -27,6 +28,7 @@ const themes: ThemeToken[] = [
     name: "sand",
     label: "Warm dune",
     description: "Soft sand, teal accents, and calm travel editorial energy.",
+    mode: "standard",
     bg: "#f7f2ea",
     bgSoft: "#fffaf2",
     panel: "rgba(255, 255, 255, 0.84)",
@@ -46,6 +48,7 @@ const themes: ThemeToken[] = [
     name: "black",
     label: "Black theme",
     description: "Deep midnight surfaces with bright, high-contrast travel text.",
+    mode: "standard",
     bg: "#06090f",
     bgSoft: "#0b1220",
     panel: "rgba(10, 14, 22, 0.86)",
@@ -65,6 +68,7 @@ const themes: ThemeToken[] = [
     name: "neumorphism",
     label: "Neumorphism",
     description: "Raised cards, soft shadows, and quiet contrast.",
+    mode: "standard",
     bg: "#e7ebf2",
     bgSoft: "#f3f6fb",
     panel: "rgba(236, 241, 248, 0.96)",
@@ -84,6 +88,7 @@ const themes: ThemeToken[] = [
     name: "glassmorphism",
     label: "Glassmorphism",
     description: "Luminous glass panels over a midnight backdrop.",
+    mode: "glass",
     bg: "#0d1728",
     bgSoft: "#13233f",
     panel: "rgba(255, 255, 255, 0.12)",
@@ -103,6 +108,7 @@ const themes: ThemeToken[] = [
     name: "brutalist",
     label: "Brutalist",
     description: "Sharp contrast, retro-web energy, and bold edges.",
+    mode: "standard",
     bg: "#f7efde",
     bgSoft: "#fff9ec",
     panel: "rgba(255, 255, 255, 0.95)",
@@ -122,6 +128,7 @@ const themes: ThemeToken[] = [
     name: "claymorphism",
     label: "Claymorphism",
     description: "Soft molded surfaces, pastel warmth, and rounded depth.",
+    mode: "standard",
     bg: "#f0e2da",
     bgSoft: "#faefe8",
     panel: "rgba(255, 246, 240, 0.92)",
@@ -141,6 +148,7 @@ const themes: ThemeToken[] = [
     name: "acid",
     label: "Acid graphic",
     description: "Neon accents, sharp contrast, and poster-like energy.",
+    mode: "standard",
     bg: "#efff31",
     bgSoft: "#f7ff7c",
     panel: "rgba(255, 255, 255, 0.88)",
@@ -156,10 +164,32 @@ const themes: ThemeToken[] = [
     accent2: "#0f0f0f",
     accent3: "#11a8fd",
   },
+  {
+    name: "mirage",
+    label: "Mirage glass",
+    description: "Transparent mirrored panels with sharp contrast and a sexy reflective sheen.",
+    mode: "glass",
+    bg: "#09111f",
+    bgSoft: "#111c31",
+    panel: "rgba(255, 255, 255, 0.08)",
+    panelStrong: "rgba(255, 255, 255, 0.14)",
+    surface: "rgba(255, 255, 255, 0.05)",
+    surfaceSoft: "rgba(255, 255, 255, 0.08)",
+    surfaceStrong: "rgba(255, 255, 255, 0.12)",
+    line: "rgba(255, 255, 255, 0.18)",
+    text: "#f7fbff",
+    muted: "#c4d1e4",
+    ink: "#090f18",
+    accent: "#7ce2c3",
+    accent2: "#f5d08b",
+    accent3: "#8ed0ff",
+  },
 ];
 
 function applyTheme(theme: ThemeToken) {
   const root = document.documentElement;
+  root.dataset.theme = theme.name;
+  root.dataset.themeMode = theme.mode;
   root.style.setProperty("--bg", theme.bg);
   root.style.setProperty("--bg-soft", theme.bgSoft);
   root.style.setProperty("--panel", theme.panel);
